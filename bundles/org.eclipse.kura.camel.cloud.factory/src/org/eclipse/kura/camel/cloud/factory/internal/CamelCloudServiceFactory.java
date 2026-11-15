@@ -28,6 +28,9 @@ import org.eclipse.kura.camel.component.Configuration;
 import org.eclipse.kura.cloudconnection.factory.CloudConnectionFactory;
 import org.eclipse.kura.configuration.ComponentConfiguration;
 import org.eclipse.kura.configuration.ConfigurationService;
+import org.eclipse.kura.configuration.ConfigurationRevisionService;
+import org.eclipse.kura.configuration.ConfigurationRevisionService.Rejected;
+import org.eclipse.kura.configuration.ConfigurationRevisionService.Reason;
 import org.eclipse.kura.locale.LocaleContextHolder;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.InvalidSyntaxException;
@@ -111,6 +114,58 @@ public class CamelCloudServiceFactory implements CloudConnectionFactory {
     @Override
     public void deleteConfiguration(final String pid) throws KuraException {
         this.configurationService.deleteFactoryConfiguration(pid, true);
+    }
+
+    private ConfigurationRevisionService revisionService() throws KuraException {
+        if (!(this.configurationService instanceof ConfigurationRevisionService service)) {
+            throw new Rejected(Reason.UNSUPPORTED);
+        }
+        return service;
+    }
+
+    private static void requirePid(String pid) throws KuraException {
+        if (pid == null || pid.isBlank() || pid.length() > 1024) { throw new Rejected(Reason.INVALID_ARGUMENT); }
+    }
+
+    @Override
+    public Map<String, ConfigurationRevisionService.ReadView> readConfigurationForEditing(String pid)
+            throws KuraException {
+        requirePid(pid);
+        var view = revisionService().readRevision(pid);
+        if (view == null || view.configuration() == null || !pid.equals(view.configuration().getPid())
+                || view.configuration().getConfigurationProperties() == null
+                || !CLOUD_SERVICE_FACTORY_PID.equals(view.configuration().getConfigurationProperties()
+                        .get(ConfigurationAdmin.SERVICE_FACTORYPID))) { throw new Rejected(Reason.CONFLICT); }
+        return Collections.singletonMap(pid, view);
+    }
+
+    @Override
+    public Set<String> createConfigurationIfAbsent(String pid, String name, String description) throws KuraException {
+        requirePid(pid);
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("xml", "<routes xmlns=\"http://camel.apache.org/schema/spring\"></routes>");
+        if (name != null && !name.isEmpty()) { properties.put(ConfigurationService.KURA_CLOUD_FACTORY_NAME, name); }
+        if (description != null && !description.isEmpty()) {
+            properties.put(ConfigurationService.KURA_CLOUD_FACTORY_DESC, description);
+        }
+        revisionService().applyConfigurationPlanIfUnchanged(Collections.emptyList(),
+                List.of(new ConfigurationRevisionService.Creation(CLOUD_SERVICE_FACTORY_PID, pid, properties)),
+                Collections.emptySet(), Collections.emptyMap());
+        return Set.of(pid);
+    }
+
+    @Override
+    public void deleteConfigurationIfUnchanged(String pid, Map<String, String> expectedRevisions) throws KuraException {
+        requirePid(pid);
+        if (expectedRevisions == null || !expectedRevisions.keySet().equals(Set.of(pid))) {
+            throw new Rejected(Reason.INVALID_ARGUMENT);
+        }
+        var displayed = new HashMap<>(expectedRevisions);
+        var view = readConfigurationForEditing(pid).get(pid);
+        if (!java.util.Objects.equals(view.revision(), displayed.get(pid))) { throw new Rejected(Reason.CONFLICT); }
+        revisionService().applyConfigurationPlanIfUnchanged(Collections.emptyList(), Collections.emptyList(),
+                Set.of(pid), displayed, new ConfigurationRevisionService.DeletionGuard(
+                        Map.of(pid, CLOUD_SERVICE_FACTORY_PID), Set.of("cloud.endpoint.service.pid", "cloud.service.pid")));
     }
 
     @Override
