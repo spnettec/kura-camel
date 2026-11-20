@@ -41,11 +41,5 @@ if ! bash /opt/eclipse/kura/libexec/addons/camel/kura_camel_install.sh "${STATUS
     exit 1
 fi
 
-if test -f /tmp/install_error; then
-    echo "Kura Camel addon installation failed."
-    rm /tmp/install_error
-    exit 1
-fi
-
 echo "Kura Camel addon installation completed."
 exit 0
