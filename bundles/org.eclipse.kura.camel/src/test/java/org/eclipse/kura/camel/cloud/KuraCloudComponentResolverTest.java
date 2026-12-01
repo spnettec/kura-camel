@@ -14,9 +14,14 @@ package org.eclipse.kura.camel.cloud;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.mockito.Mockito.mock;
 
 import org.apache.camel.CamelContext;
 import org.apache.camel.Component;
+import org.eclipse.kura.cloud.CloudService;
+import org.eclipse.kura.cloudconnection.CloudEndpoint;
 import org.junit.jupiter.api.Test;
 
 public class KuraCloudComponentResolverTest {
@@ -44,5 +49,22 @@ public class KuraCloudComponentResolverTest {
         assertNull(component.getCamelContext());
     }
 
+    @Test
+    public void testResolveCloudEndpointWhenLegacyServiceIsUnavailable() throws Exception {
+        KuraCloudComponentResolver resolver = new KuraCloudComponentResolver();
+        CloudEndpoint endpoint = mock(CloudEndpoint.class);
+        CloudService legacy = mock(CloudService.class);
+        String name = KuraCloudComponent.DEFAULT_NAME;
+
+        resolver.setCloudEndpoint(endpoint);
+        assertSame(endpoint, ((KuraCloudComponent) resolver.resolveComponent(name, null)).getCloudEndpoint());
+
+        resolver.setCloudService(legacy);
+        resolver.unsetCloudService(mock(CloudService.class));
+        assertNotSame(endpoint, ((KuraCloudComponent) resolver.resolveComponent(name, null)).getCloudEndpoint());
+
+        resolver.unsetCloudService(legacy);
+        assertSame(endpoint, ((KuraCloudComponent) resolver.resolveComponent(name, null)).getCloudEndpoint());
+    }
 
 }

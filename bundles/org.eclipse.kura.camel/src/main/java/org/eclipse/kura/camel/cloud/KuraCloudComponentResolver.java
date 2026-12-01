@@ -17,6 +17,7 @@ import org.apache.camel.CamelContext;
 import org.apache.camel.Component;
 import org.apache.camel.spi.ComponentResolver;
 import org.eclipse.kura.cloud.CloudService;
+import org.eclipse.kura.cloudconnection.CloudEndpoint;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -34,17 +35,37 @@ public class KuraCloudComponentResolver implements ComponentResolver {
 
     private static final Logger logger = LoggerFactory.getLogger(KuraCloudComponentResolver.class);
 
-    private CloudService cloudService;
+    private volatile CloudService cloudService;
+    private volatile CloudEndpoint cloudEndpoint;
 
-    public void setCloudService(final CloudService cloudService) {
+    public synchronized void setCloudService(final CloudService cloudService) {
         this.cloudService = cloudService;
+    }
+
+    public synchronized void unsetCloudService(final CloudService service) {
+        if (this.cloudService == service) {
+            this.cloudService = null;
+        }
+    }
+
+    public synchronized void setCloudEndpoint(final CloudEndpoint endpoint) {
+        this.cloudEndpoint = endpoint;
+    }
+
+    public synchronized void unsetCloudEndpoint(final CloudEndpoint endpoint) {
+        if (this.cloudEndpoint == endpoint) {
+            this.cloudEndpoint = null;
+        }
     }
 
     @Override
     public Component resolveComponent(final String name, final CamelContext context) throws Exception {
         switch (name) {
         case KuraCloudComponent.DEFAULT_NAME:
-            final KuraCloudComponent component = new KuraCloudComponent(context, this.cloudService);
+            final CloudService legacy = this.cloudService;
+            final CloudEndpoint endpoint = this.cloudEndpoint;
+            final KuraCloudComponent component = legacy == null && endpoint != null
+                    ? KuraCloudComponent.forEndpoint(context, endpoint) : new KuraCloudComponent(context, legacy);
             logger.debug("Created new cloud component: {}", component);
             return component;
         default:

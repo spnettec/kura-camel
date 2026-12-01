@@ -19,7 +19,9 @@ import static org.eclipse.kura.camel.component.Configuration.asString;
 import java.util.Map;
 
 import org.eclipse.kura.KuraException;
+import org.eclipse.kura.KuraErrorCode;
 import org.eclipse.kura.camel.camelcloud.CamelCloudService;
+import org.eclipse.kura.camel.camelcloud.DefaultCamelCloudService;
 import org.eclipse.kura.cloud.CloudClient;
 import org.eclipse.kura.configuration.ConfigurableComponent;
 import org.osgi.framework.FrameworkUtil;
@@ -38,7 +40,7 @@ public class CamelFactory implements ConfigurableComponent, CamelCloudService {
 
     private static final Logger logger = LoggerFactory.getLogger(CamelFactory.class);
 
-    private XmlCamelCloudService service;
+    private volatile XmlCamelCloudService service;
 
     private ServiceConfiguration configuration;
 
@@ -58,43 +60,59 @@ public class CamelFactory implements ConfigurableComponent, CamelCloudService {
         serviceConfiguration.setEnableJmx(asBoolean(properties, "enableJmx", true));
         serviceConfiguration.setScriptEngineName(asString(properties, "scriptEngineName"));
 
-        createService(serviceConfiguration);
+        createService(serviceConfiguration, properties);
     }
 
     public void deactivate() {
-        if (this.service != null) {
+        final XmlCamelCloudService previous = this.service;
+        this.service = null;
+        if (previous != null) {
             try {
-                this.service.stop();
+                previous.stop();
             } catch (Exception e) {
                 logger.warn("Failed to stop", e);
             }
-            this.service = null;
         }
     }
 
-    private void createService(final ServiceConfiguration configuration) throws Exception {
+    private void createService(final ServiceConfiguration configuration, final Map<String, Object> properties)
+            throws Exception {
 
         if (this.configuration == configuration) {
             // null to null?
             return;
         }
         if (this.configuration != null && this.configuration.equals(configuration)) {
-            // no change
+            if (this.service != null) {
+                this.service.updateRegistration(properties);
+            }
             return;
         }
 
         // stop old service
 
         if (this.service != null) {
-            this.service.stop();
+            final XmlCamelCloudService previous = this.service;
             this.service = null;
+            previous.stop();
         }
 
         // start new service
         if (configuration.isValid()) {
-            this.service = new XmlCamelCloudService(FrameworkUtil.getBundle(CamelFactory.class).getBundleContext(),
-                    configuration);
-            this.service.start();
+            final XmlCamelCloudService next = new XmlCamelCloudService(
+                    FrameworkUtil.getBundle(CamelFactory.class).getBundleContext(),
+                    configuration, properties);
+            try {
+                next.start();
+            } catch (final Exception e) {
+                try {
+                    next.stop();
+                } catch (final Exception cleanup) {
+                    e.addSuppressed(cleanup);
+                }
+                throw e;
+            }
+            this.service = next;
         }
 
         this.configuration = configuration;
@@ -102,30 +120,43 @@ public class CamelFactory implements ConfigurableComponent, CamelCloudService {
 
     @Override
     public CloudClient newCloudClient(String appId) throws KuraException {
-        return this.service.getService().newCloudClient(appId);
+        return requireService().newCloudClient(appId);
     }
 
     @Override
     public String[] getCloudApplicationIdentifiers() {
-        return this.service.getService().getCloudApplicationIdentifiers();
+        final var current = this.service;
+        return current == null ? new String[0] : current.getService().getCloudApplicationIdentifiers();
     }
 
     @Override
     public boolean isConnected() {
-        if (configuration.isValid()) {
-            return this.service.getService().isConnected();
-        }
-        return false;
+        final var current = this.service;
+        return current != null && current.getService().isConnected();
     }
 
     @Override
     public void registerBaseEndpoint(String applicationId, String baseEndpoint) {
-        this.service.getService().registerBaseEndpoint(applicationId, baseEndpoint);
-
+        final var current = this.service;
+        if (current == null) {
+            throw new IllegalStateException("Camel cloud service is unavailable");
+        }
+        current.getService().registerBaseEndpoint(applicationId, baseEndpoint);
     }
 
     @Override
     public void release(String applicationId) {
-        this.service.getService().release(applicationId);
+        final var current = this.service;
+        if (current != null) {
+            current.getService().release(applicationId);
+        }
+    }
+
+    private DefaultCamelCloudService requireService() throws KuraException {
+        final var current = this.service;
+        if (current == null) {
+            throw new KuraException(KuraErrorCode.SERVICE_UNAVAILABLE);
+        }
+        return current.getService();
     }
 }

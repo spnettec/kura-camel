@@ -31,6 +31,8 @@ import java.util.Random;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
 import java.util.function.IntSupplier;
 
 import org.apache.camel.CamelContext;
@@ -57,8 +59,6 @@ public class CamelCloudClient implements CloudClient {
 
     private static final Logger logger = LoggerFactory.getLogger(CamelCloudClient.class);
 
-    private final CamelCloudService cloudService;
-
     private final CamelContext camelContext;
 
     private final ProducerTemplate producerTemplate;
@@ -70,6 +70,9 @@ public class CamelCloudClient implements CloudClient {
     private final String baseEndpoint;
 
     private final ExecutorService executorService;
+    private final CamelSubscriptionRoutes sharedRoutes;
+    private final Consumer<CamelCloudClient> onRelease;
+    private final AtomicBoolean released = new AtomicBoolean();
 
     private final Random messageIdRandom = new Random();
 
@@ -77,13 +80,19 @@ public class CamelCloudClient implements CloudClient {
 
     public CamelCloudClient(CamelCloudService cloudService, CamelContext camelContext, String applicationId,
             String baseEndpoint) {
-        this.cloudService = cloudService;
+        this(camelContext, applicationId, baseEndpoint, null, ignored -> cloudService.release(applicationId));
+    }
+
+    public CamelCloudClient(CamelContext camelContext, String applicationId, String baseEndpoint,
+            CamelSubscriptionRoutes sharedRoutes, Consumer<CamelCloudClient> onRelease) {
         this.camelContext = camelContext;
         this.producerTemplate = camelContext.createProducerTemplate();
         this.applicationId = applicationId;
         this.baseEndpoint = baseEndpoint;
-        this.executorService = camelContext.getExecutorServiceManager().newThreadPool(this,
-                "CamelCloudClient/" + applicationId, 0, 1);
+        this.sharedRoutes = sharedRoutes;
+        this.onRelease = onRelease;
+        this.executorService = sharedRoutes == null ? camelContext.getExecutorServiceManager().newThreadPool(this,
+                "CamelCloudClient/" + applicationId, 0, 1) : null;
     }
 
     public CamelCloudClient(CamelCloudService cloudService, CamelContext camelContext, String applicationId) {
@@ -99,8 +108,20 @@ public class CamelCloudClient implements CloudClient {
 
     @Override
     public void release() {
-        this.cloudService.release(this.applicationId);
-        this.camelContext.getExecutorServiceManager().shutdown(this.executorService);
+        if (!this.released.compareAndSet(false, true)) {
+            return;
+        }
+        this.onRelease.accept(this);
+        if (this.sharedRoutes != null) {
+            synchronized (this) {
+                this.sharedRoutes.unsubscribe(this);
+            }
+        } else {
+            this.camelContext.getExecutorServiceManager().shutdown(this.executorService);
+        }
+        if (this.producerTemplate != null) {
+            this.producerTemplate.stop();
+        }
     }
 
     @Override
@@ -234,6 +255,10 @@ public class CamelCloudClient implements CloudClient {
     // Helpers
 
     private void doUnsubscribe(String deviceId, String topic) throws KuraException {
+        if (this.sharedRoutes != null) {
+            this.sharedRoutes.unsubscribe(target(buildTopicName(deviceId, topic)), this);
+            return;
+        }
         final String internalQueue = buildTopicName(deviceId, topic);
 
         try {
@@ -287,6 +312,15 @@ public class CamelCloudClient implements CloudClient {
 
     private void forkSubscribe(final boolean isControl, final String deviceId, final String topic, final int qos)
             throws KuraException {
+        if (this.sharedRoutes != null) {
+            synchronized (this) {
+                if (this.released.get()) {
+                    throw new KuraException(KuraErrorCode.SERVICE_UNAVAILABLE);
+                }
+                this.sharedRoutes.subscribe(target(buildTopicName(deviceId, topic)), this, this::notifyListeners);
+            }
+            return;
+        }
         /*
          * This construct is needed due to CAMEL-10206
          *
@@ -336,20 +370,7 @@ public class CamelCloudClient implements CloudClient {
                         @Override
                         public void process(Exchange exchange) throws Exception {
                             logger.debug("Processing: {}", exchange);
-                            for (CloudClientListener listener : CamelCloudClient.this.cloudClientListeners) {
-                                logger.debug("\t{}", listener);
-                                Object body = exchange.getIn().getBody();
-                                KuraPayload payload;
-                                if (body instanceof KuraPayload) {
-                                    payload = (KuraPayload) body;
-                                } else {
-                                    payload = new KuraPayload();
-                                    payload.setBody(getContext().getTypeConverter().convertTo(byte[].class, body));
-                                }
-                                String deviceId = exchange.getIn().getHeader(CAMEL_KURA_CLOUD_DEVICEID, String.class);
-                                int qos = exchange.getIn().getHeader(CAMEL_KURA_CLOUD_QOS, 0, int.class);
-                                listener.onMessageArrived(deviceId, "camel", payload, qos, true);
-                            }
+                            notifyListeners(exchange);
                         }
                     });
                 }
@@ -357,6 +378,22 @@ public class CamelCloudClient implements CloudClient {
         } catch (Exception e) {
             logger.warn("Error while adding subscription route. Rethrowing root cause.");
             throw new KuraException(CONFIGURATION_ERROR, e);
+        }
+    }
+
+    private void notifyListeners(final Exchange exchange) {
+        final Object body = exchange.getIn().getBody();
+        final KuraPayload payload;
+        if (body instanceof KuraPayload kuraPayload) {
+            payload = kuraPayload;
+        } else {
+            payload = new KuraPayload();
+            payload.setBody(this.camelContext.getTypeConverter().convertTo(byte[].class, body));
+        }
+        final String deviceId = exchange.getIn().getHeader(CAMEL_KURA_CLOUD_DEVICEID, String.class);
+        final int qos = exchange.getIn().getHeader(CAMEL_KURA_CLOUD_QOS, 0, int.class);
+        for (final CloudClientListener listener : this.cloudClientListeners) {
+            listener.onMessageArrived(deviceId, "camel", payload, qos, true);
         }
     }
 

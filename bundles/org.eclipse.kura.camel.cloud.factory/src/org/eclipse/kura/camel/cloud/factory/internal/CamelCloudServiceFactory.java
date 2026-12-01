@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 
 import org.eclipse.kura.KuraErrorCode;
 import org.eclipse.kura.KuraException;
-import org.eclipse.kura.camel.camelcloud.CamelCloudService;
+import org.eclipse.kura.cloudconnection.CloudEndpoint;
 import org.eclipse.kura.camel.component.Configuration;
 import org.eclipse.kura.cloudconnection.factory.CloudConnectionFactory;
 import org.eclipse.kura.configuration.ComponentConfiguration;
@@ -84,6 +84,7 @@ public class CamelCloudServiceFactory implements CloudConnectionFactory {
         }
 
         props.put("xml", xml);
+        props.put(KURA_CLOUD_CONNECTION_FACTORY_PID, CLOUD_SERVICE_FACTORY_PID);
 
         final Integer serviceRanking = Configuration.asInteger(properties, "serviceRanking");
         if (serviceRanking != null) {
@@ -144,6 +145,7 @@ public class CamelCloudServiceFactory implements CloudConnectionFactory {
         requirePid(pid);
         Map<String, Object> properties = new HashMap<>();
         properties.put("xml", "<routes xmlns=\"http://camel.apache.org/schema/spring\"></routes>");
+        properties.put(KURA_CLOUD_CONNECTION_FACTORY_PID, CLOUD_SERVICE_FACTORY_PID);
         if (name != null && !name.isEmpty()) { properties.put(ConfigurationService.KURA_CLOUD_FACTORY_NAME, name); }
         if (description != null && !description.isEmpty()) {
             properties.put(ConfigurationService.KURA_CLOUD_FACTORY_DESC, description);
@@ -213,14 +215,13 @@ public class CamelCloudServiceFactory implements CloudConnectionFactory {
     @Override
     public Set<String> getManagedCloudConnectionPids() throws KuraException {
         try {
-            return this.bundleContext.getServiceReferences(CamelCloudService.class, null).stream().filter(ref -> {
+            return this.bundleContext.getServiceReferences(CloudEndpoint.class, null).stream().filter(ref -> {
                 final Object kuraServicePid = ref.getProperty(ConfigurationService.KURA_SERVICE_PID);
 
                 if (!(kuraServicePid instanceof String)) {
                     return false;
                 }
-                final String factoryPid = (String) ref.getProperty(ConfigurationAdmin.SERVICE_FACTORYPID);
-                return factoryPid.equals(CLOUD_SERVICE_FACTORY_PID);
+                return CLOUD_SERVICE_FACTORY_PID.equals(ref.getProperty(ConfigurationAdmin.SERVICE_FACTORYPID));
             }).map(ref -> (String) ref.getProperty(ConfigurationService.KURA_SERVICE_PID)).collect(Collectors.toSet());
         } catch (InvalidSyntaxException e) {
             throw new KuraException(KuraErrorCode.CONFIGURATION_ATTRIBUTE_INVALID, e);

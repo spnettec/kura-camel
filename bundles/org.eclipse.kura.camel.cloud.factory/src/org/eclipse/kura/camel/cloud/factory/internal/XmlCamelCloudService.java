@@ -16,6 +16,7 @@ import static org.eclipse.kura.camel.utils.CamelContexts.scriptInitCamelContext;
 
 import java.io.ByteArrayInputStream;
 import java.util.HashMap;
+import java.util.Hashtable;
 import java.util.Map;
 import java.util.Optional;
 
@@ -30,17 +31,19 @@ import org.eclipse.kura.camel.bean.PayloadFactory;
 import org.eclipse.kura.camel.camelcloud.DefaultCamelCloudService;
 import org.eclipse.kura.camel.cloud.KuraCloudComponent;
 import org.eclipse.kura.camel.runner.OsgiDefaultKuraCamelContext;
+import org.eclipse.kura.cloudconnection.CloudConnectionManager;
+import org.eclipse.kura.cloudconnection.CloudEndpoint;
+import org.eclipse.kura.cloudconnection.factory.CloudConnectionFactory;
+import org.eclipse.kura.configuration.ConfigurationService;
 import org.osgi.framework.BundleContext;
+import org.osgi.framework.Constants;
+import org.osgi.framework.ServiceRegistration;
+import org.osgi.service.cm.ConfigurationAdmin;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * An service managing a single Camel context
- * <p>
- * This service component does manage the lifecycle of a single {@link DefaultCamelCloudService}
- * instance. It will instantiate the Camel context and register the XmlCamelCloudService instance
- * with OSGi.
- * </p>
+ * Manages a Camel context and the OSGi registration of its {@link DefaultCamelCloudService}.
  */
 public class XmlCamelCloudService {
 
@@ -57,12 +60,14 @@ public class XmlCamelCloudService {
     }
 
     private OsgiDefaultKuraCamelContext router;
+    private Hashtable<String, Object> registrationProperties;
+    private ServiceRegistration<?> registration;
 
-    // private ServiceRegistration<CloudService> handle;
-
-    public XmlCamelCloudService(final BundleContext context, final ServiceConfiguration configuration) {
+    public XmlCamelCloudService(final BundleContext context, final ServiceConfiguration configuration,
+            final Map<String, Object> properties) {
         this.context = context;
         this.configuration = configuration;
+        this.registrationProperties = endpointProperties(properties);
     }
 
     public void start() throws Exception {
@@ -110,33 +115,58 @@ public class XmlCamelCloudService {
 
         logger.debug("Starting router...");
         this.router.start();
-        // final ServiceStatus status = this.router.getStatus();
-        // logger.debug("Starting router... {} ({}, {})", status, status == Started, this.service.isConnected());
-
-        // register
-
-        // final Dictionary<String, Object> props = new Hashtable<>();
-        // props.put(SERVICE_PID, this.pid);
-        // props.put("service.factoryPid", CLOUD_SERVICE_FACTORY_PID);
-        // props.put(KURA_SERVICE_PID, this.pid);
-        // props.put("kura.cloud.service.factory.pid", PID);
-
-        // this.handle = this.context.registerService(CloudService.class, this.service, props);
+        this.registration = this.context.registerService(
+                new String[] { CloudEndpoint.class.getName(), CloudConnectionManager.class.getName() },
+                this.service, this.registrationProperties);
     }
 
     public void stop() throws Exception {
-        // if (this.handle != null) {
-        // this.handle.unregister();
-        // this.handle = null;
-        // }
-        if (this.service != null) {
-            this.service.dispose();
-            this.service = null;
+        try {
+            if (this.registration != null) {
+                this.registration.unregister();
+                this.registration = null;
+            }
+        } finally {
+            try {
+                if (this.service != null) {
+                    this.service.dispose();
+                }
+            } finally {
+                if (this.router != null) {
+                    this.router.stop();
+                    this.router = null;
+                }
+            }
         }
-        if (this.router != null) {
-            this.router.stop();
-            this.router = null;
+    }
+
+    void updateRegistration(final Map<String, Object> properties) {
+        final Hashtable<String, Object> updated = endpointProperties(properties);
+        if (this.registration != null && !updated.equals(this.registrationProperties)) {
+            this.registration.setProperties(updated);
+            this.registrationProperties = updated;
         }
+    }
+
+    private static Hashtable<String, Object> endpointProperties(final Map<String, Object> properties) {
+        final Object pid = properties.get(ConfigurationService.KURA_SERVICE_PID);
+        if (!(pid instanceof String value) || value.isBlank()) {
+            throw new IllegalArgumentException("Camel cloud instance requires a Kura service PID");
+        }
+        final var result = new Hashtable<String, Object>();
+        result.put(ConfigurationService.KURA_SERVICE_PID, pid);
+        result.put(Constants.SERVICE_PID, pid);
+        result.put(ConfigurationAdmin.SERVICE_FACTORYPID, CamelCloudServiceFactory.CLOUD_SERVICE_FACTORY_PID);
+        result.put(CloudConnectionFactory.KURA_CLOUD_CONNECTION_FACTORY_PID,
+                CamelCloudServiceFactory.CLOUD_SERVICE_FACTORY_PID);
+        for (String key : new String[] { ConfigurationService.KURA_CLOUD_FACTORY_NAME,
+                ConfigurationService.KURA_CLOUD_FACTORY_DESC, Constants.SERVICE_RANKING }) {
+            final Object valueToPublish = properties.get(key);
+            if (valueToPublish != null) {
+                result.put(key, valueToPublish);
+            }
+        }
+        return result;
     }
 
     private void callInitCode(final CamelContext router) throws ScriptException {
