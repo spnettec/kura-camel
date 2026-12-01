@@ -37,6 +37,7 @@ import org.apache.camel.support.SimpleRegistry;
 import org.apache.camel.util.function.ThrowingBiConsumer;
 import org.eclipse.kura.camel.cloud.KuraCloudComponent;
 import org.eclipse.kura.cloud.CloudService;
+import org.eclipse.kura.cloudconnection.CloudEndpoint;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.Constants;
 import org.osgi.framework.Filter;
@@ -299,6 +300,23 @@ public class CamelRunner {
             Objects.requireNonNull(value);
 
             return cloudService(String.format("(%s=%s)", attribute, value));
+        }
+
+        /**
+         * Wait for a selected CloudEndpoint before installing a named kura-cloud component.
+         */
+        public Builder cloudEndpoint(final String componentName, final String selectionFilter) {
+            Objects.requireNonNull(componentName);
+            Objects.requireNonNull(selectionFilter);
+            final String type = String.format("(%s=%s)", Constants.OBJECTCLASS, CloudEndpoint.class.getName());
+            try {
+                final Filter filter = FrameworkUtil.createFilter(String.format("(&%s%s)", type, selectionFilter));
+                return this.<CloudEndpoint>dependOn(filter,
+                        (context, endpoint) -> context.addComponent(componentName,
+                                KuraCloudComponent.forEndpoint(context, endpoint)));
+            } catch (final InvalidSyntaxException e) {
+                throw new IllegalArgumentException("Invalid CloudEndpoint filter", e);
+            }
         }
 
         /**

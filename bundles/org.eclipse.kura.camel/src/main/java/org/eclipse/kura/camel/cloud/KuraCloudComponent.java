@@ -15,6 +15,7 @@ package org.eclipse.kura.camel.cloud;
 import static org.eclipse.kura.camel.internal.utils.KuraServiceFactory.retrieveService;
 
 import java.util.Map;
+import java.util.Objects;
 
 import org.apache.camel.CamelContext;
 import org.apache.camel.Endpoint;
@@ -22,6 +23,7 @@ import org.apache.camel.support.DefaultComponent;
 import org.eclipse.kura.camel.internal.cloud.CloudClientCache;
 import org.eclipse.kura.camel.internal.cloud.CloudClientCacheImpl;
 import org.eclipse.kura.cloud.CloudService;
+import org.eclipse.kura.cloudconnection.CloudEndpoint;
 
 /**
  * The Camel component for providing "kura-cloud"
@@ -31,6 +33,7 @@ public class KuraCloudComponent extends DefaultComponent {
     public static final String DEFAULT_NAME = "kura-cloud";
 
     private CloudService cloudService;
+    private CloudEndpoint cloudEndpoint;
     private CloudClientCache cache;
 
     public KuraCloudComponent() {
@@ -48,10 +51,22 @@ public class KuraCloudComponent extends DefaultComponent {
         this.cloudService = cloudService;
     }
 
+    public static KuraCloudComponent forEndpoint(final CamelContext context, final CloudEndpoint cloudEndpoint) {
+        final KuraCloudComponent component = new KuraCloudComponent(context);
+        component.cloudEndpoint = Objects.requireNonNull(cloudEndpoint);
+        return component;
+    }
+
+    CloudEndpoint getCloudEndpoint() {
+        return this.cloudEndpoint;
+    }
+
     @Override
     protected void doStart() throws Exception {
         // fail fast when no CloudService is resolvable, before any route starts
-        getCache();
+        if (this.cloudEndpoint == null) {
+            getCache();
+        }
 
         super.doStart();
     }

@@ -60,6 +60,7 @@ public class XmlRouterComponent extends AbstractXmlCamelComponent {
     private static final Logger logger = LoggerFactory.getLogger(XmlRouterComponent.class);
 
     private static final String CLOUD_SERVICE_PREREQS = "cloudService.prereqs";
+    private static final String CLOUD_ENDPOINT_PREREQS = "cloudEndpoint.prereqs";
     private static final String COMPONENT_PREREQS = "component.prereqs";
     private static final String LANGUAGE_PREREQS = "language.prereqs";
     private static final String DISABLE_JMX = "disableJmx";
@@ -73,6 +74,7 @@ public class XmlRouterComponent extends AbstractXmlCamelComponent {
     private Set<String> requiredLanguages = new HashSet<>();
 
     private Map<String, String> cloudServiceRequirements = new HashMap<>();
+    private Map<String, String> cloudEndpointRequirements = Collections.emptyMap();
     private String initCode = "";
     private String initCodeFilePath = "";
     private volatile FileChangeWatcher initCodeFileWatcher;
@@ -177,8 +179,13 @@ public class XmlRouterComponent extends AbstractXmlCamelComponent {
         final Set<String> newRequiredComponents = parseRequirements(asString(properties, COMPONENT_PREREQS));
         final Set<String> newRequiredLanguages = parseRequirements(asString(properties, LANGUAGE_PREREQS));
 
-        final Map<String, String> cloudServiceRequirementsTemp = parseCloudServiceRequirements(
+        final Map<String, String> cloudServiceRequirementsTemp = parseCloudRequirements(
                 asString(properties, CLOUD_SERVICE_PREREQS));
+        final Map<String, String> cloudEndpointRequirementsTemp = parseCloudRequirements(
+                asString(properties, CLOUD_ENDPOINT_PREREQS));
+        if (!Collections.disjoint(cloudServiceRequirementsTemp.keySet(), cloudEndpointRequirementsTemp.keySet())) {
+            throw new IllegalArgumentException("Each cloud component name must select a single service type");
+        }
 
         final String initCodeTemp = parseInitCode(properties);
         final String scriptEngineNameTemp = parseScriptEngineName(properties);
@@ -211,6 +218,12 @@ public class XmlRouterComponent extends AbstractXmlCamelComponent {
                         entry.getValue());
             }
             builder.cloudService(null, filter, Builder.addAsCloudComponent(entry.getKey()));
+        }
+        for (final Map.Entry<String, String> entry : cloudEndpointRequirementsTemp.entrySet()) {
+            final String selection = entry.getValue().trim();
+            final String filter = selection.startsWith("(") ? selection : "(kura.service.pid="
+                    + selection.replace("\\", "\\\\").replace("*", "\\*").replace("(", "\\(").replace(")", "\\)") + ")";
+            builder.cloudEndpoint(entry.getKey(), filter);
         }
 
         if (vertx == null) {
@@ -249,6 +262,7 @@ public class XmlRouterComponent extends AbstractXmlCamelComponent {
         this.requiredComponents = newRequiredComponents;
         this.requiredLanguages = newRequiredLanguages;
         this.cloudServiceRequirements = cloudServiceRequirementsTemp;
+        this.cloudEndpointRequirements = cloudEndpointRequirementsTemp;
         this.initCode = initCodeTemp;
         this.initCodeFilePath = asString(properties, INIT_CODE_FILE, "").trim();
         this.scriptEngineName = scriptEngineNameTemp;
@@ -268,8 +282,10 @@ public class XmlRouterComponent extends AbstractXmlCamelComponent {
         final Set<String> newRequiredComponents = parseRequirements(asString(properties, COMPONENT_PREREQS));
         final Set<String> newRequiredLanguages = parseRequirements(asString(properties, LANGUAGE_PREREQS));
 
-        final Map<String, String> cloudServiceRequirementsTemp = parseCloudServiceRequirements(
+        final Map<String, String> cloudServiceRequirementsTemp = parseCloudRequirements(
                 asString(properties, CLOUD_SERVICE_PREREQS));
+        final Map<String, String> cloudEndpointRequirementsTemp = parseCloudRequirements(
+                asString(properties, CLOUD_ENDPOINT_PREREQS));
 
         final String initCodeTemp = parseInitCode(properties);
         final String scriptEngineNameTemp = parseScriptEngineName(properties);
@@ -293,6 +309,10 @@ public class XmlRouterComponent extends AbstractXmlCamelComponent {
             logger.debug("Require restart due to '{}' change", CLOUD_SERVICE_PREREQS);
             return true;
         }
+        if (!this.cloudEndpointRequirements.equals(cloudEndpointRequirementsTemp)) {
+            logger.debug("Require restart due to '{}' change", CLOUD_ENDPOINT_PREREQS);
+            return true;
+        }
 
         if (!this.initCode.equals(initCodeTemp)) {
             logger.debug("Require restart due to '{}' change", INIT_CODE);
@@ -307,7 +327,7 @@ public class XmlRouterComponent extends AbstractXmlCamelComponent {
         return false;
     }
 
-    private static Map<String, String> parseCloudServiceRequirements(final String value) {
+    private static Map<String, String> parseCloudRequirements(final String value) {
         if (value == null || value.trim().isEmpty()) {
             return Collections.emptyMap();
         }
@@ -322,7 +342,7 @@ public class XmlRouterComponent extends AbstractXmlCamelComponent {
                 continue;
             }
 
-            logger.debug("CloudService - '{}' -> '{}'", s[0], s[1]);
+            logger.debug("Cloud component '{}' selects '{}'", s[0], s[1]);
             result.put(s[0], s[1]);
         }
 

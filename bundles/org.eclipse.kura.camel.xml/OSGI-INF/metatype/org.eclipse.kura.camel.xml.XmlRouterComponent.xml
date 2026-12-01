@@ -58,6 +58,13 @@
             required="false"
             max="2147483647"
             />
+        <AD id="cloudEndpoint.prereqs" name="%reqEndpoint"
+            description="%reqEndpointDesc"
+            type="String"
+            cardinality="1"
+            required="false"
+            max="2147483647"
+            />
         <AD id="scriptEngineName"  
             name="%scriptEngineName"
             type="String"

@@ -19,6 +19,7 @@ import org.apache.camel.spi.UriParam;
 import org.apache.camel.support.DefaultEndpoint;
 import org.eclipse.kura.camel.internal.cloud.CloudClientCache;
 import org.eclipse.kura.camel.internal.cloud.CloudClientCache.CloudClientHandle;
+import org.eclipse.kura.cloudconnection.CloudEndpoint;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -66,12 +67,14 @@ public class KuraCloudEndpoint extends DefaultEndpoint {
 
     @Override
     protected void doStart() throws Exception {
-        synchronized (this) {
-            if (this.cache == null) {
-                this.cache = getComponent().getCache();
+        if (getComponent().getCloudEndpoint() == null) {
+            synchronized (this) {
+                if (this.cache == null) {
+                    this.cache = getComponent().getCache();
+                }
+                this.cloudClientHandle = this.cache.getOrCreate(this.applicationId);
+                logger.debug("CloudClient {} -> {}", this.applicationId, this.cloudClientHandle.getClient());
             }
-            this.cloudClientHandle = this.cache.getOrCreate(this.applicationId);
-            logger.debug("CloudClient {} -> {}", this.applicationId, this.cloudClientHandle.getClient());
         }
         super.doStart();
     }
@@ -90,11 +93,19 @@ public class KuraCloudEndpoint extends DefaultEndpoint {
 
     @Override
     public Consumer createConsumer(Processor processor) throws Exception {
+        final CloudEndpoint cloudEndpoint = getComponent().getCloudEndpoint();
+        if (cloudEndpoint != null) {
+            return KuraCloudConsumer.forCloudEndpoint(this, processor, cloudEndpoint);
+        }
         return new KuraCloudConsumer(this, processor, this.cloudClientHandle.getClient());
     }
 
     @Override
     public KuraCloudProducer createProducer() throws Exception {
+        final CloudEndpoint cloudEndpoint = getComponent().getCloudEndpoint();
+        if (cloudEndpoint != null) {
+            return KuraCloudProducer.forCloudEndpoint(this, cloudEndpoint);
+        }
         return new KuraCloudProducer(this, this.cloudClientHandle.getClient());
     }
 

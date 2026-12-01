@@ -15,29 +15,86 @@ package org.eclipse.kura.camel.cloud;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.mock;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
 
 import org.apache.camel.CamelContext;
 import org.apache.camel.Endpoint;
+import org.apache.camel.Exchange;
+import org.apache.camel.builder.RouteBuilder;
 import org.apache.camel.impl.DefaultCamelContext;
 import org.apache.camel.spi.Registry;
 import org.eclipse.kura.camel.internal.cloud.CloudClientCache;
 import org.eclipse.kura.cloud.CloudClient;
 import org.eclipse.kura.cloud.CloudService;
+import org.eclipse.kura.cloudconnection.CloudEndpoint;
+import org.eclipse.kura.cloudconnection.message.KuraMessage;
+import org.eclipse.kura.cloudconnection.subscriber.listener.CloudSubscriberListener;
 import org.eclipse.kura.core.testutil.TestUtil;
+import org.eclipse.kura.message.KuraPayload;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 
 public class KuraCloudComponentTest {
+
+    @Test
+    void namedComponentPublishesAndSubscribesThroughTheSelectedCloudEndpoint() throws Exception {
+        final CloudEndpoint provider = mock(CloudEndpoint.class);
+        final CloudService legacy = mock(CloudService.class);
+        final AtomicReference<Exchange> received = new AtomicReference<>();
+        final String incoming = "test-cloud:telemetry/commands?control=true&qos=1";
+        final ArgumentCaptor<CloudSubscriberListener> listener = ArgumentCaptor.forClass(CloudSubscriberListener.class);
+        try (CamelContext context = new DefaultCamelContext()) {
+            context.getRegistry().bind("legacy", CloudService.class, legacy);
+            context.addComponent("test-cloud", KuraCloudComponent.forEndpoint(context, provider));
+            context.addRoutes(new RouteBuilder() {
+                @Override
+                public void configure() {
+                    from(incoming).process(received::set);
+                }
+            });
+            context.start();
+            verify(provider).registerSubscriber(eq(Map.of("APP_ID", "telemetry", "APP_TOPIC", "commands",
+                    "QOS", 1, "CONTROL", true)), listener.capture());
+
+            final KuraPayload payload = new KuraPayload();
+            payload.addMetric("value", 7);
+            try (var sender = context.createProducerTemplate()) {
+                sender.sendBodyAndHeaders("test-cloud:telemetry/updates?priority=3&retain=true&control=true", payload,
+                        Map.of("CamelKuraCloudService.qos", 2, "CamelKuraCloudService.deviceId", "gateway"));
+            }
+            final ArgumentCaptor<KuraMessage> published = ArgumentCaptor.forClass(KuraMessage.class);
+            verify(provider).publish(published.capture());
+            assertSame(payload, published.getValue().getPayload());
+            assertEquals(Map.of("APP_ID", "telemetry", "APP_TOPIC", "updates", "QOS", 2, "PRIORITY", 3,
+                    "RETAIN", true, "CONTROL", true, "deviceId", "gateway"), published.getValue().getProperties());
+
+            listener.getValue().onMessageArrived(new KuraMessage(payload, Map.of("appTopic", "commands",
+                    "deviceId", "gateway", "RETAIN", true)));
+            assertSame(payload, received.get().getMessage().getBody());
+            assertEquals("commands", received.get().getMessage().getHeader("CamelKuraCloudService.topic"));
+            assertEquals("gateway", received.get().getMessage().getHeader("CamelKuraCloudService.deviceId"));
+            assertEquals(1, received.get().getMessage().getHeader("CamelKuraCloudService.qos"));
+            assertEquals(true, received.get().getMessage().getHeader("CamelKuraCloudService.control"));
+            assertEquals(true, received.get().getMessage().getHeader("CamelKuraCloudService.retain"));
+            assertSame(context.getEndpoint(incoming), received.get().getFromEndpoint());
+        }
+        verify(provider).unregisterSubscriber(listener.getValue());
+        verifyNoInteractions(legacy);
+    }
 
     @Test
     public void testDoStartNoRegistry() {

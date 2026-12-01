@@ -37,6 +37,14 @@ public final class KuraCloudClientConstants {
 
     public static final String CAMEL_KURA_CLOUD_MESSAGEID = CAMEL_KURA_CLOUD + ".messageId";
 
+    public static final String PROP_APP_ID = "APP_ID";
+    public static final String PROP_APP_TOPIC = "APP_TOPIC";
+    public static final String PROP_QOS = "QOS";
+    public static final String PROP_RETAIN = "RETAIN";
+    public static final String PROP_PRIORITY = "PRIORITY";
+    public static final String PROP_CONTROL = "CONTROL";
+    public static final String PROP_DEVICE_ID = "deviceId";
+
     private KuraCloudClientConstants() {
     }
 
