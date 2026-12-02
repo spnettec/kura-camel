@@ -5,3 +5,4 @@ target/
 .settings/
 .tycho-consumer-pom.xml
 *.log
+.DS_Store
