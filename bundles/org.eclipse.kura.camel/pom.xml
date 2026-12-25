@@ -1310,6 +1310,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-amqp.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1317,6 +1318,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-api.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1324,6 +1326,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-attachments.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1331,6 +1334,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-base-engine.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1338,6 +1342,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-base.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1345,6 +1350,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-bean.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1352,6 +1358,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-cluster.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1359,6 +1366,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-core-engine.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1366,6 +1374,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-core-languages.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1373,6 +1382,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-core-model.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1380,6 +1390,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-core-processor.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1387,6 +1398,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-core-reifier.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1394,6 +1406,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-core-xml.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1401,6 +1414,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-core.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1408,6 +1422,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-direct.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1415,6 +1430,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-dsl-support.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1422,6 +1438,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-endpointdsl-support.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1429,6 +1446,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-endpointdsl.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1436,6 +1454,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-file.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1443,6 +1462,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-groovy.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1450,6 +1470,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-gson.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1457,6 +1478,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-http-base.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1464,6 +1486,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-http-common.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1471,6 +1494,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-http.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1478,6 +1502,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-jackson3.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1485,6 +1510,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-java-joor-dsl.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1492,6 +1518,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-jms.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1499,6 +1526,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-joor.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1506,6 +1534,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-log.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1513,6 +1542,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-management-api.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1520,6 +1550,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-netty-http.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1527,6 +1558,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-netty.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1534,6 +1566,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-paho-mqtt5.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1541,6 +1574,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-paho.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1548,6 +1582,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-ref.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1555,6 +1590,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-rest.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1562,6 +1598,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-seda.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1569,6 +1606,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-servlet.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1576,6 +1614,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-spring-xml.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1583,6 +1622,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-spring.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1590,6 +1630,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-stream.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1597,6 +1638,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-support.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1604,6 +1646,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-timer.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1611,6 +1654,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-tooling-model.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1618,6 +1662,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-util-json.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1625,6 +1670,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-util.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1632,6 +1678,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-vertx-common.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1639,6 +1686,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-vertx-http.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1646,6 +1694,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-vertx-websocket.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1653,6 +1702,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-vertx.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1660,6 +1710,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-xml-io-dsl.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1667,6 +1718,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-xml-io-util.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1674,6 +1726,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-xml-io.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1681,6 +1734,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-xml-jaxb.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1688,6 +1742,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-xml-jaxp.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1695,6 +1750,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-yaml-dsl.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1702,6 +1758,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-yaml-io.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1709,6 +1766,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-yaml-dsl-common.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1716,6 +1774,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>camel-yaml-dsl-deserializers.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.httpcomponents.client5</groupId>
@@ -1723,6 +1782,7 @@
                                     <version>5.5.2</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>httpclient5.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.httpcomponents.core5</groupId>
@@ -1730,6 +1790,7 @@
                                     <version>5.4.2</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>httpcore5-h2.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.httpcomponents.core5</groupId>
@@ -1737,6 +1798,7 @@
                                     <version>5.4.2</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>httpcore5.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.jooq</groupId>
@@ -1744,6 +1806,7 @@
                                     <version>0.9.15</version>
                                     <outputDirectory>${project.build.outputDirectory}</outputDirectory>
                                     <destFileName>joor.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1751,6 +1814,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-amqp.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1758,6 +1822,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-api.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1765,6 +1830,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-attachments.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1772,6 +1838,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-base-engine.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1779,6 +1846,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-base.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1786,6 +1854,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-bean.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1793,6 +1862,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-cluster.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1800,6 +1870,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-core-engine.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1807,6 +1878,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-core-languages.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1814,6 +1886,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-core-model.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1821,6 +1894,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-core-processor.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1828,6 +1902,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-core-reifier.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1835,6 +1910,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-core-xml.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1842,6 +1918,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-core.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1849,6 +1926,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-direct.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1856,6 +1934,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-dsl-support.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1863,6 +1942,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-endpointdsl-support.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1870,6 +1950,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-endpointdsl.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1877,6 +1958,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-file.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1884,6 +1966,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-groovy.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1891,6 +1974,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-gson.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1898,6 +1982,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-http-base.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1905,6 +1990,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-http-common.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1912,6 +1998,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-http.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1919,6 +2006,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-jackson3.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1926,6 +2014,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-java-joor-dsl.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1933,6 +2022,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-jms.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1940,6 +2030,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-joor.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1947,6 +2038,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-log.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1954,6 +2046,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-management-api.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1961,6 +2054,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-netty-http.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1968,6 +2062,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-netty.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1975,6 +2070,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-paho-mqtt5.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1982,6 +2078,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-paho.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1989,6 +2086,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-ref.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -1996,6 +2094,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-rest.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2003,6 +2102,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-seda.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2010,6 +2110,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-servlet.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2017,6 +2118,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-spring-xml.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2024,6 +2126,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-spring.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2031,6 +2134,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-stream.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2038,6 +2142,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-support.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2045,6 +2150,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-timer.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2052,6 +2158,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-tooling-model.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2059,6 +2166,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-util-json.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2066,6 +2174,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-util.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2073,6 +2182,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-vertx-common.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2080,6 +2190,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-vertx-http.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2087,6 +2198,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-vertx-websocket.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2094,6 +2206,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-vertx.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2101,6 +2214,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-xml-io-dsl.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2108,6 +2222,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-xml-io-util.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2115,6 +2230,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-xml-io.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2122,6 +2238,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-xml-jaxb.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2129,6 +2246,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-xml-jaxp.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2136,6 +2254,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-yaml-dsl.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2143,6 +2262,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-yaml-io.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2150,6 +2270,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-yaml-dsl-common.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.camel</groupId>
@@ -2157,6 +2278,7 @@
                                     <version>4.22.1</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>camel-yaml-dsl-deserializers.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.httpcomponents.client5</groupId>
@@ -2164,6 +2286,7 @@
                                     <version>5.5.2</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>httpclient5.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.httpcomponents.core5</groupId>
@@ -2171,6 +2294,7 @@
                                     <version>5.4.2</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>httpcore5-h2.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.apache.httpcomponents.core5</groupId>
@@ -2178,6 +2302,7 @@
                                     <version>5.4.2</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>httpcore5.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.jooq</groupId>
@@ -2185,6 +2310,7 @@
                                     <version>0.9.15</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>joor.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                             </artifactItems>
                         </configuration>
